@@ -204,7 +204,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:60}
 .mainbar button[data-menu="actus"],.mega-panel[data-panel="actus"]{--cat:#0e7c6b}
 .mainbar button[data-menu="equipe"],.mega-panel[data-panel="equipe"]{--cat:#2b4acb}
 .mainbar button[data-menu="infos"],.mega-panel[data-panel="infos"]{--cat:#6d28b8}
-header a[href="#academie"]{--lien:#b84a52}
+header a[href="#academie"],header a[href="#academie-gustave-camus"]{--lien:#b84a52}
 header a[href="#ppae"]{--lien:#4b3fa0}
 header a[href="#actus"]{--lien:#0e7c6b}
 header a[href="#acamus"]{--lien:#9c4221}
@@ -329,19 +329,28 @@ header a[href="#sculpture"]{--lien:#be1e2d}
 .mobile-menu a:focus-visible,.mobile-menu .m-toggle:focus-visible{outline:2px solid var(--lien,#141412);outline-offset:-2px}
 /* Diaporama d’accueil légèrement en retrait : un petit espace
    de chaque côté laisse voir le fond clair de la page, au lieu
-   d’une image bord à bord. Aucun voile sombre ni logo
-   par-dessus les photos : elles se voient clairement, en
-   entier, dans leurs vraies couleurs. */
+   d’une image bord à bord. Un filtre léger, comme avant,
+   assombrit à peine les photos pour que le logo blanc de
+   l’Académie, en premier plan, reste bien visible même sur
+   les images claires — sauf sur la première image, l’affiche,
+   qui reste seule, sans logo ni filtre. */
 /* Bords du diaporama alignés droit sur le texte en dessous :
    même marge latérale (--pad) que les sections, donc ses côtés
    tombent exactement sur le début et la fin des lignes de
    l'Agenda. Hauteur réduite de 5 % par rapport à l'origine
    (92svh/900px, 78svh sur mobile). */
-/* Sur le diaporama, on ne voit pas de barre de sélection :
-   juste la souris, en flèche, sans barre verticale de texte
-   ni sélection des images au passage. */
+/* Sur le diaporama, la souris reste en flèche, sans barre
+   verticale de texte ni sélection des images au passage ;
+   seul l'indicateur de défilement, en bas (voir .hero-dots),
+   montre quelle image est affichée. */
 .hero{position:relative;width:calc(100% - var(--pad)*2);min-height:min(87.4svh,855px);display:grid;place-items:center;color:#fff;text-align:center;isolation:isolate;margin:0 auto;padding:56px var(--pad) 76px;overflow:hidden;background:var(--charbon);cursor:default;-webkit-user-select:none;user-select:none}
 .hero .slides{position:absolute;inset:0;z-index:-2;overflow:hidden}
+/* Filtre léger sur les photos, entre elles et le logo : un
+   voile sombre à peine marqué, un peu plus présent au centre
+   là où se tient le logo, qui s’efface en fondu sur la
+   première image, l’affiche, en même temps que le logo. */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 95% 85% at center,rgba(10,10,12,.34),rgba(10,10,12,.20) 72%,rgba(10,10,12,.16));transition:opacity .7s ease}
+.hero.affiche-on::before{opacity:0}
 .hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04);-webkit-user-drag:none}
 .hero .slides img.on{opacity:1;animation:kenburns 7s ease both}
 @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.09)}}
@@ -353,44 +362,153 @@ header a[href="#sculpture"]{--lien:#be1e2d}
 .hero .slides img.slide-plein-cadre.on{animation:none}
 /* Affiche dans le diaporama, montrée entière sur son fond
    blanc : L’Élan inaugural en première position, avec le même
-   lent zoom Ken Burns que les photos. Aucun logo par-dessus
-   le diaporama (retiré à la demande de Vilson, 1er janvier
-   2027) : les images se voient en entier. */
+   lent zoom Ken Burns que les photos. Le logo de l’Académie
+   ne se met pas sur cette première image : il n’apparaît que
+   sur les photos qui suivent (demande de Vilson, 1er janvier
+   2027). */
 .hero .slides img.slide-affiche{object-fit:contain;object-position:center;background:#fff}
+/* Planche de l’atelier BD / Illustration (dixième du
+   diaporama, ajoutée le 1er janvier 2027 à la demande de
+   Vilson) : le personnage à la tête verte en neuf cases,
+   montrée entière sur son fond blanc comme l’affiche, pour
+   que les neuf cases restent visibles — en plein cadre, le
+   recadrage n’en garderait que la rangée du milieu. Le logo
+   et le filtre léger restent, comme sur les photos. */
+.hero .slides img.slide-planche{object-fit:contain;object-position:center;background:#fff}
 /* Logo composé, comme une signature d’académie : le bâtiment
    du logo d’origine en haut, BEAUX-ARTS en grandes capitales
    serif, l’intitulé complet en dessous, CHÂTELET en bas.
-   Il ne s’affiche plus sur le diaporama d’accueil, seulement
-   dans la barre du haut et le pied de page (en noir, réduit). */
+   En blanc, en premier plan au centre du diaporama d’accueil
+   (sauf sur l’affiche, voir ci-dessus), et en noir, réduit,
+   dans la barre du haut et le pied de page. */
 .hero-logo{font-family:"Cinzel",Georgia,serif;font-weight:500;text-transform:uppercase;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.65),0 1px 18px rgba(0,0,0,.55),0 2px 28px rgba(0,0,0,.45)}
-/* Le logo du pied de page n’est pas un texte à sélectionner :
-   au survol, le curseur reste en flèche (pas de barre
-   verticale). Celui de la barre du haut, lui, est un lien :
-   il garde la main. */
-footer .foot-logo,footer .foot-logo *{cursor:default;-webkit-user-select:none;user-select:none}
-.hero-logo .embleme{width:min(200px,44vw);height:auto;margin:0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 2px 14px rgba(0,0,0,.5))}
-.hero-logo .beaux-arts{display:block;margin-top:clamp(6.4px,1.2vh,12px);font-size:clamp(24.8px,6.24vw,59.2px);font-weight:500;letter-spacing:.045em;line-height:1;white-space:nowrap}
+/* Le logo du diaporama et celui du pied de page ne sont pas
+   des textes à sélectionner : au survol, le curseur reste en
+   flèche (pas de barre verticale). Celui de la barre du haut,
+   lui, est un lien : il garde la main. */
+.hero .hero-logo,.hero .hero-logo *,footer .foot-logo,footer .foot-logo *{cursor:default;-webkit-user-select:none;user-select:none}
+/* Proportions du logo du diaporama, ajustées le 1er janvier
+   2027 à la demande de Vilson : bâtiment réduit de 5 %
+   (200px/44vw → 190px/41,8vw) et texte agrandi de 5 %
+   (toutes les tailles de police ci-dessous × 1,05 ; 1871,
+   en em, suit automatiquement). La barre du haut et le pied
+   de page gardent leurs propres tailles, définies plus loin. */
+.hero-logo .embleme{width:min(190px,41.8vw);height:auto;margin:0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 2px 14px rgba(0,0,0,.5))}
+.hero-logo .beaux-arts{display:block;margin-top:clamp(6.4px,1.2vh,12px);font-size:clamp(26.04px,6.552vw,62.16px);font-weight:500;letter-spacing:.045em;line-height:1;white-space:nowrap}
 .hero-logo .annee{font-size:.27em;font-weight:500;letter-spacing:.16em;margin:0 .14em 0 .1em;position:relative;top:-1.58em}
-.hero-logo .intitule{display:block;margin-top:clamp(5.6px,.96vh,9.6px);font-size:clamp(9.6px,1.8vw,21.6px);letter-spacing:.07em;line-height:1.42}
+.hero-logo .intitule{display:block;margin-top:clamp(5.6px,.96vh,9.6px);font-size:clamp(10.08px,1.89vw,22.68px);letter-spacing:.07em;line-height:1.42}
 .hero-logo .intitule .nom{display:block;letter-spacing:.14em}
 /* CHÂTELET resserré (espacement .30em au lieu de .46em, trop
    étiré sur les côtés) ; le padding-left du span extérieur
    seul (pas celui des petites capitales imbriquées, qui
    détachait le C du reste du mot) compense l'espacement
    après la dernière lettre pour centrer le mot. */
-.hero-logo .ville{display:block;margin-top:clamp(8px,1.28vh,12.8px);font-size:clamp(13.44px,2.112vw,21.12px);letter-spacing:.30em;line-height:1}
+.hero-logo .ville{display:block;margin-top:clamp(8px,1.28vh,12.8px);font-size:clamp(14.112px,2.2176vw,22.176px);letter-spacing:.30em;line-height:1}
 .hero-logo .ville>span{padding-left:.30em}
 /* La suite en petites capitales (80 %) reçoit un espacement
    rapporté à sa taille (.375em = .30em à pleine taille), pour
    que l'espace après le C soit le même qu'entre les autres
    lettres : CHÂTELET s'écrit d'un bloc régulier. */
 .hero-logo .ville .cap-suite{letter-spacing:.375em}
+/* Logo du diaporama : tel quel, en blanc au centre des photos,
+   avec ses lignes colorées au survol (voir ci-dessous), mais
+   absent sur la première image, l’affiche : pendant son passage,
+   le logo s’efface (.affiche-on, posée par le script) et ne
+   réapparaît que sur les photos qui suivent. */
+.hero .hero-logo{transition:opacity .7s ease,visibility .7s}
+.hero.affiche-on .hero-logo{opacity:0;visibility:hidden;pointer-events:none}
+/* Au survol du logo du diaporama (lui seul : ni la barre du
+   haut, ni le pied de page), pas de dégradé : quelques lignes
+   du bâtiment s'éclairent en couleurs électriques, le reste
+   du logo — bâtiment et lettres — reste blanc, sauf quelques
+   traits verticaux des lettres, turquoise bleu-vert comme le
+   trait du premier étage : le premier 1 de 1871, les I
+   d'ACADÉMIE, de DESSIN et de DÉCORATIFS, et la barre
+   verticale des T de l'intitulé (ET, ARTS et GUSTAVE), leur
+   barre horizontale restant blanche ; le T de BEAUX-ARTS,
+   celui de DÉCORATIFS et tout le mot CHÂTELET, eux, restent
+   blancs,
+   sans lumière. Le calque
+   assets/a020.webp reprend, pixel
+   pour pixel sur le logo d'origine, les lignes seulement :
+   la silhouette du haut, la ligne du milieu et celle du bas
+   restent blanches, le trait vertical de gauche en bleu clair,
+   le trait vertical de droite en vert, et un trait vertical du
+   premier étage, au centre de la façade courbe (la rangée de
+   fenêtres juste au-dessus du rez-de-chaussée), en turquoise —
+   entre le bleu et le vert, pour s'accorder aux deux.
+   Aucune fenêtre colorée.
+   Il est posé exactement sur le bâtiment blanc, invisible au
+   repos, et apparaît en fondu rapide au survol (au toucher
+   sur mobile), avec un léger halo coloré ; il s'efface dès
+   que la souris s'éloigne. */
+.hero .hero-logo .embleme-wrap{display:block;position:relative;width:min(190px,41.8vw);margin:0 auto}
+.hero .hero-logo .embleme-wrap .embleme{display:block;width:100%;height:auto;margin:0}
+.hero .hero-logo .embleme-traits{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .35s ease,filter .35s ease}
+.hero .hero-logo:hover .embleme-traits,.hero .hero-logo:active .embleme-traits{opacity:1;filter:drop-shadow(0 0 5px rgba(56,200,255,.55)) drop-shadow(0 0 5px rgba(32,224,192,.45)) drop-shadow(0 0 9px rgba(46,230,107,.35))}
+/* Le premier 1 de 1871 et les I d'ACADÉMIE, de DESSIN et de
+   DÉCORATIFS s'allument en même temps, dans le même turquoise
+   bleu-vert (#20e0c0) que le trait du premier étage, avec le
+   même halo ; le reste de 1871 et de l'intitulé reste blanc.
+   Au repos, ces mots gardent leurs petites capitales
+   uniformes : leur suite est déjà entourée de .cap-suite dans
+   le HTML (le JS saute les .cap-suite), sinon les spans des I
+   et des T couperaient le mot et les lettres qui les suivent
+   resteraient en pleine taille (DessIN). Les I restent droits,
+   sans italique, comme tout le logo. */
+.hero .hero-logo .annee-1,.hero .hero-logo .dessin-i,.hero .hero-logo .logo-i{transition:color .35s ease,text-shadow .35s ease}
+.hero .hero-logo .dessin-i,.hero .hero-logo .logo-i{font-style:normal}
+.hero .hero-logo:hover .annee-1,.hero .hero-logo:active .annee-1,.hero .hero-logo:hover .dessin-i,.hero .hero-logo:active .dessin-i,.hero .hero-logo:hover .logo-i,.hero .hero-logo:active .logo-i{color:#20e0c0;text-shadow:0 0 5px rgba(32,224,192,.55),0 0 9px rgba(32,224,192,.35)}
+/* Les T de l'intitulé (pas celui de BEAUX-ARTS, ni celui de
+   DÉCORATIFS, ni ceux de CHÂTELET, restés sans lumière) :
+   seule leur barre
+   verticale s'allume, dans le même turquoise bleu-vert, la
+   barre horizontale et
+   ses empattements restant blancs. Une copie du T (::after),
+   posée exactement sur la lettre blanche, est découpée sur le
+   seul fût vertical — dans Cinzel, le fût occupe, en em,
+   x 0,271–0,364 sur une chasse de 0,634, du dessous de la
+   barre horizontale (0,135 em sous le haut de la boîte,
+   line-height ramené à 1 pour que ce repère soit le même sur
+   les trois lignes du logo) jusqu'à la ligne de base. Le
+   halo vient d'un fin rectangle (::before) caché sous le fût,
+   un peu plus étroit que lui : son ombre déborde autour de la
+   barre verticale comme le halo des I, sans colorer la barre
+   horizontale. Le T en bloc déplace l'espacement de lettres :
+   le navigateur ajoute l'espacement de la ligne avant le bloc
+   et supprime celui qui suivait la lettre. Une marge négative
+   à gauche retire le premier, une marge à droite rétablit le
+   second, ligne par ligne, à la valeur d'origine (l'espacement
+   de la ligne, rapporté à la taille des petites capitales,
+   80 %) : les lettres gardent exactement leurs places. La
+   copie du T porte un texte alternatif vide : elle ne se lit
+   pas deux fois. */
+.hero .hero-logo .logo-t{position:relative;display:inline-block;line-height:1;letter-spacing:0;font-style:normal}
+.hero .hero-logo .intitule .logo-t{margin-left:-.0875em;margin-right:.0875em}
+.hero .hero-logo .intitule .nom .logo-t{margin-left:-.175em;margin-right:.175em}
+.hero .hero-logo .logo-t::before{content:"";position:absolute;left:.285em;top:.17em;width:.065em;height:.63em;background:#20e0c0;box-shadow:0 0 5px rgba(32,224,192,.55),0 0 9px rgba(32,224,192,.35);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.hero .hero-logo .logo-t::after{content:"t" / "";position:absolute;left:0;top:0;color:#20e0c0;text-shadow:none;opacity:0;transition:opacity .35s ease;clip-path:inset(.135em .27em 0 .271em);pointer-events:none}
+.hero .hero-logo:hover .logo-t::before,.hero .hero-logo:active .logo-t::before,.hero .hero-logo:hover .logo-t::after,.hero .hero-logo:active .logo-t::after{opacity:1}
+/* Mouvement réduit : les traits colorés restent, sans fondu. */
+@media(prefers-reduced-motion:reduce){.hero::before,.hero .hero-logo,.hero .hero-logo .embleme-traits,.hero .hero-logo .annee-1,.hero .hero-logo .dessin-i,.hero .hero-logo .logo-i,.hero .hero-logo .logo-t::before,.hero .hero-logo .logo-t::after{transition:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* Traits de sélection des photos retirés à la demande de
-   Vilson : le diaporama défile tout seul, sans barre visible
-   en bas. Le conteneur reste dans le HTML pour le script,
-   mais il ne s'affiche pas et ne capte pas la souris. */
-.hero-dots{display:none}
+/* Indicateur de défilement en bas du diaporama, réaffiché
+   le 1er janvier 2027 à la demande de Vilson : un trait par
+   image (affiche comprise), le trait plein et plus épais
+   montrant l'image affichée — le script pose .on en même
+   temps que sur l'image, donc l'indicateur suit le
+   défilement. Un clic sur un trait va directement à
+   l'image. Traits blancs cerclés d'un fin liseré sombre,
+   lisibles sur les photos comme sur le fond blanc de
+   l'affiche ; zone tactile de 32px de haut malgré le trait
+   fin, et traits qui se resserrent sur mobile pour tenir
+   sur une ligne. */
+.hero-dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:flex;gap:clamp(4px,.6vw,7px);width:max-content;max-width:calc(100% - 32px)}
+.hero-dots button{flex:0 1 26px;width:26px;min-width:8px;height:32px;padding:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-dots button::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);border-radius:999px;background:rgba(255,255,255,.45);box-shadow:0 0 0 1px rgba(20,20,18,.35),0 1px 5px rgba(0,0,0,.35);transition:background .35s ease,height .35s ease}
+.hero-dots button:hover::before,.hero-dots button:focus-visible::before{background:rgba(255,255,255,.85)}
+.hero-dots button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px rgba(20,20,18,.45)}
+.hero-dots button.on::before{height:5px;background:#fff}
 section{padding:clamp(52px,7vw,96px) var(--pad)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(30px,4.5vw,54px)}
 .sec-head .txt{max-width:900px;min-width:0}
@@ -426,21 +544,29 @@ h2{font-family:var(--cond);font-size:clamp(42px,5vw,68px);overflow-wrap:break-wo
 .reveal.in{animation:rise .5s ease both}
 @keyframes rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
 #academie{background:var(--paper)}
-/* Page L'Académie seulement (présentation, PPAE, Agenda et
-   Actualités enchaînés) : les titres en majuscules ne sont plus
+/* Page L'Académie seulement (projet pédagogique, Agenda,
+   Ateliers, Actualités, Équipe, L'Académie Gustave Camus et
+   Inscriptions enchaînés, dans cet ordre — demande de Vilson,
+   1er janvier 2027) : les titres en majuscules ne sont plus
    en gras, graisse normale. Les initiales en italique (.init)
    sont gardées telles quelles. Les pages d'atelier gardent
-   leurs titres en gras. */
-body[data-current-page="academie"] :is(#academie,#ppae,#agenda,#actus,#acamus) :is(h2,h3){font-weight:400}
-/* Page L'Académie : tous les articles s'affichent en enfilade
-   (présentation, projet pédagogique, Agenda, Actualités, ASBL).
+   leurs titres en gras, et les noms des ateliers aussi, d'où
+   l'absence de #ateliers dans cette règle (son titre « Ateliers »
+   est déjà en graisse normale). */
+body[data-current-page="academie"] :is(#ppae,#agenda,#actus,#equipe,#academie,#infos) :is(h2,h3){font-weight:400}
+/* Page L'Académie : tous les articles s'affichent en enfilade,
+   dans l'ordre ci-dessus — le projet pédagogique ouvre la page,
+   les Inscriptions la ferment. L'ASBL ACamus et L'Élan n'en font
+   pas partie : ils gardent leur page à eux, depuis les
+   sous-catégories du menu L'Académie.
    Sans trait noir pour les séparer — retirés à la demande de
    Vilson, 1er janvier 2027 — et sans fond alterné : même blanc
    cassé partout, comme avant. On voit où un article se termine
    et où le suivant commence grâce à un grand espace avant
    chaque titre, et au titre de l'article en couleur (règles en
-   fin de feuille de style). */
-body[data-current-page="academie"] :is(#ppae,#agenda,#actus,#acamus){padding-top:clamp(88px,10vw,144px)}
+   fin de feuille de style). Le premier article, le projet
+   pédagogique, garde l'espace du haut habituel, sous l'en-tête. */
+body[data-current-page="academie"] :is(#agenda,#ateliers,#actus,#equipe,#academie,#infos){padding-top:clamp(88px,10vw,144px)}
 .academie-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
 .academie-visuel{position:sticky;top:140px;min-width:0}
 .academie-visuel figure{margin:0}
@@ -548,20 +674,9 @@ body[data-current-page="academie"] :is(#ppae,#agenda,#actus,#acamus){padding-top
    L'Élan » (postuler pour exposer) est en plus petit, en bas
    de page. */
 #elan{background:var(--gris-clair)}
-/* Logo de L'Élan : la flèche crayon choisie par Vilson
-   (assets/a119.webp, détourée de sa photo, fond
-   transparent, trait aminci) posée au-dessus du nom et
-   décalée de 40 % de sa largeur vers la droite, à la moitié
-   de sa taille précédente ; sa largeur est plafonnée pour
-   que, décalée, elle reste dans la page sur petit écran.
-   Le nom garde l'écriture du menu : même police que les
-   boutons du menu principal (var(--cond)), majuscules et
-   espacement .04em, à la moitié de la taille des titres de
-   page, sans gras, en graisse normale. Il reste à sa place,
-   décalé de 10 % de la largeur de la flèche vers la gauche. */
-.elan-logo{display:inline-block;text-align:center;--elan-fleche-w:min(clamp(115px,16vw,180px),calc((100vw - var(--pad)*2)/1.4))}
-.elan-fleche{display:block;width:var(--elan-fleche-w);height:auto;margin:0 auto -4px;transform:translateX(40%)}
-.elan-logo h2{font-family:var(--cond);font-size:clamp(21px,2.5vw,34px);font-weight:400;letter-spacing:.04em;text-transform:uppercase;margin-top:8px;transform:translateX(calc(var(--elan-fleche-w)*-.1))}
+/* En-tête de L'Élan, simple : juste le titre « Espace
+   L'Élan », au même format que les titres des autres pages
+   (h2 de .sec-head), et sa légende en dessous. Pas de logo. */
 #elan h3{font-weight:400}
 #elan [id]{scroll-margin-top:140px}
 .elan-figure{margin:clamp(34px,4.5vw,56px) 0 0}
@@ -1566,8 +1681,15 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
 #ppae .ppae-head h2{color:#4b3fa0}
 #agenda .sec-head h2,#agenda .sec-head h2 a{color:#1e7b34}
 #actus .sec-head h2{color:#0e7c6b}
+/* Ateliers, Équipe et Inscriptions, entrés dans l'enfilade de la
+   page L'Académie le 1er janvier 2027 : leur titre prend la
+   couleur de leur rubrique dans le menu, mais seulement dans
+   cette enfilade — leurs pages à eux gardent leur titre noir. */
+body[data-current-page="academie"] #ateliers .sec-head h2{color:#0773b8}
+body[data-current-page="academie"] #equipe .sec-head h2{color:#2b4acb}
+body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){color:#6d28b8}
 #acamus .sec-head h2{color:#9c4221}
-#elan .elan-logo h2{color:#bf4a08}
+#elan .sec-head h2{color:#bf4a08}
 #elan-exposition-ateliers .sec-head h2{color:#bf4a08}
 #nuit-academie .sec-head h2{color:#6d28b8}
 #elan-premiere-fois .sec-head h2{color:#9a6b12}
@@ -1607,29 +1729,27 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
     </nav>
   </div>
   <nav class="mainbar" aria-label="Rubriques principales">
-    <button data-menu="ateliers" data-target="ateliers" aria-expanded="false">Ateliers</button>
-    <button data-menu="agenda" data-target="agenda" aria-expanded="false">Agenda</button>
     <button data-menu="actus" data-target="actus" aria-expanded="false">Actualités</button>
+    <button data-menu="agenda" data-target="agenda" aria-expanded="false">Agenda</button>
+    <button data-menu="ateliers" data-target="ateliers" aria-expanded="false">Ateliers</button>
     <button data-menu="elan" data-target="elan" aria-expanded="false">L'Élan</button>
     <button data-menu="equipe" data-target="equipe" aria-expanded="false">Équipe</button>
     <button data-menu="academie" data-target="academie" aria-expanded="false">L'Académie</button>
     <button data-menu="infos" data-target="infos" aria-expanded="false">Inscriptions</button>
   </nav>
   <div class="mega" id="mega">
-    <div class="mega-panel mega-panel-ateliers" data-panel="ateliers">
-      <h3>Ateliers</h3>
+    <div class="mega-panel mega-panel-ateliers" data-panel="actus">
+      <h3>Actualités</h3>
       <div class="mega-atelier-list">
-        <a href="#bande-dessinee">BD / Illustration</a>
-        <a href="#bijouterie">Bijouterie</a>
-        <a href="#ceramique">Céramique</a>
-        <a href="#design">Design</a>
-        <a href="#dessin">Dessin</a>
-        <a href="#ebenisterie">Ébénisterie</a>
-        <a href="#espace-creation">Espace création</a>
-        <a href="#histoire-art">Histoire de l'art</a>
-        <a href="#peinture">Peinture</a>
-        <a href="#pluridisciplinaire">Pluridisciplinaire enfant</a>
-        <a href="#sculpture">Sculpture</a>
+        <a href="#elan-exposition-ateliers">Exposition inaugurale de l'espace Élan <span class="fonction-menu">— 11 février au 20 mars 2027</span></a>
+        <a href="#nuit-academie">La Nuit de l'Académie <span class="fonction-menu">— jeudi 11 mars 2027, de 18 h à 23 h</span></a>
+        <a href="#elan-premiere-fois">La première <span class="fonction-menu">— 1er au 17 avril 2027</span></a>
+        <a href="#ceramique-sculpture-espace-creation">Céramique, Espace création, Sculpture <span class="fonction-menu">— 16 au 18 avril 2027, Centre Culturel d'Aiseau-Presles</span></a>
+        <a href="#elan-pluridisciplinaire-enfant">Exposition Pluridisciplinaire enfant <span class="fonction-menu">— 22 au 29 mai 2027</span></a>
+        <a href="#chatelet-en-couleurs">Châtelet en couleurs <span class="fonction-menu">— samedi 5 juin 2027</span></a>
+        <a href="#elan-dialogue-professeur-eleve">Dialogue <span class="fonction-menu">— 10 au 27 juin 2027</span></a>
+        <a href="#portes-ouvertes">Beaux-Arts Festival / Portes ouvertes <span class="fonction-menu">— 26 et 27 juin 2027</span></a>
+        <a href="#cartes-blanches">Cartes blanches <span class="fonction-menu">— 18 au 25 décembre 2027</span></a>
       </div>
     </div>
     <div class="mega-panel mega-panel-ateliers" data-panel="agenda">
@@ -1647,18 +1767,20 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
         <a href="#cartes-blanches">Cartes blanches <span class="fonction-menu">— 18 au 25 décembre 2027</span></a>
       </div>
     </div>
-    <div class="mega-panel mega-panel-ateliers" data-panel="actus">
-      <h3>Actualités</h3>
+    <div class="mega-panel mega-panel-ateliers" data-panel="ateliers">
+      <h3>Ateliers</h3>
       <div class="mega-atelier-list">
-        <a href="#elan-exposition-ateliers">Exposition inaugurale de l'espace Élan <span class="fonction-menu">— 11 février au 20 mars 2027</span></a>
-        <a href="#nuit-academie">La Nuit de l'Académie <span class="fonction-menu">— jeudi 11 mars 2027, de 18 h à 23 h</span></a>
-        <a href="#elan-premiere-fois">La première <span class="fonction-menu">— 1er au 17 avril 2027</span></a>
-        <a href="#ceramique-sculpture-espace-creation">Céramique, Espace création, Sculpture <span class="fonction-menu">— 16 au 18 avril 2027, Centre Culturel d'Aiseau-Presles</span></a>
-        <a href="#elan-pluridisciplinaire-enfant">Exposition Pluridisciplinaire enfant <span class="fonction-menu">— 22 au 29 mai 2027</span></a>
-        <a href="#chatelet-en-couleurs">Châtelet en couleurs <span class="fonction-menu">— samedi 5 juin 2027</span></a>
-        <a href="#elan-dialogue-professeur-eleve">Dialogue <span class="fonction-menu">— 10 au 27 juin 2027</span></a>
-        <a href="#portes-ouvertes">Beaux-Arts Festival / Portes ouvertes <span class="fonction-menu">— 26 et 27 juin 2027</span></a>
-        <a href="#cartes-blanches">Cartes blanches <span class="fonction-menu">— 18 au 25 décembre 2027</span></a>
+        <a href="#bande-dessinee">BD / Illustration</a>
+        <a href="#bijouterie">Bijouterie</a>
+        <a href="#ceramique">Céramique</a>
+        <a href="#design">Design</a>
+        <a href="#dessin">Dessin</a>
+        <a href="#ebenisterie">Ébénisterie</a>
+        <a href="#espace-creation">Espace création</a>
+        <a href="#histoire-art">Histoire de l'art</a>
+        <a href="#peinture">Peinture</a>
+        <a href="#pluridisciplinaire">Pluridisciplinaire enfant</a>
+        <a href="#sculpture">Sculpture</a>
       </div>
     </div>
     <div class="mega-panel mega-panel-ateliers" data-panel="elan">
@@ -1696,8 +1818,10 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
         <a href="#agenda">Agenda</a>
         <a href="#actus">Actualités</a>
         <a href="#acamus">L'ASBL ACamus</a>
-        <a href="#academie">L'Académie Gustave Camus</a>
+        <a href="#academie-gustave-camus">L'Académie Gustave Camus</a>
         <a href="#equipe">Équipe</a>
+        <a href="#elan">L'Élan</a>
+        <a href="#ateliers">Ateliers</a>
       </div>
     </div>
     <div class="mega-panel mega-panel-ateliers" data-panel="infos">
@@ -1712,23 +1836,21 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
     </div>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
-    <div class="m-cat" data-cat="ateliers">
+    <div class="m-cat" data-cat="actus">
       <div class="m-row">
-        <a class="m-main" href="#ateliers">Ateliers</a>
-        <button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-sub-ateliers" aria-label="Sous-catégories des Ateliers"><span class="m-chevron" aria-hidden="true">+</span></button>
+        <a class="m-main" href="#actus">Actualités</a>
+        <button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-sub-actus" aria-label="Sous-catégories des Actualités"><span class="m-chevron" aria-hidden="true">+</span></button>
       </div>
-      <div class="m-sub" id="m-sub-ateliers">
-        <a href="#bande-dessinee">BD / Illustration</a>
-        <a href="#bijouterie">Bijouterie</a>
-        <a href="#ceramique">Céramique</a>
-        <a href="#design">Design</a>
-        <a href="#dessin">Dessin</a>
-        <a href="#ebenisterie">Ébénisterie</a>
-        <a href="#espace-creation">Espace création</a>
-        <a href="#histoire-art">Histoire de l'art</a>
-        <a href="#peinture">Peinture</a>
-        <a href="#pluridisciplinaire">Pluridisciplinaire enfant</a>
-        <a href="#sculpture">Sculpture</a>
+      <div class="m-sub" id="m-sub-actus">
+        <a href="#elan-exposition-ateliers">Exposition inaugurale de l'espace Élan <span class="fonction-menu">— 11 février au 20 mars 2027</span></a>
+        <a href="#nuit-academie">La Nuit de l'Académie <span class="fonction-menu">— jeudi 11 mars 2027, de 18 h à 23 h</span></a>
+        <a href="#elan-premiere-fois">La première <span class="fonction-menu">— 1er au 17 avril 2027</span></a>
+        <a href="#ceramique-sculpture-espace-creation">Céramique, Espace création, Sculpture <span class="fonction-menu">— 16 au 18 avril 2027, Centre Culturel d'Aiseau-Presles</span></a>
+        <a href="#elan-pluridisciplinaire-enfant">Exposition Pluridisciplinaire enfant <span class="fonction-menu">— 22 au 29 mai 2027</span></a>
+        <a href="#chatelet-en-couleurs">Châtelet en couleurs <span class="fonction-menu">— samedi 5 juin 2027</span></a>
+        <a href="#elan-dialogue-professeur-eleve">Dialogue <span class="fonction-menu">— 10 au 27 juin 2027</span></a>
+        <a href="#portes-ouvertes">Beaux-Arts Festival / Portes ouvertes <span class="fonction-menu">— 26 et 27 juin 2027</span></a>
+        <a href="#cartes-blanches">Cartes blanches <span class="fonction-menu">— 18 au 25 décembre 2027</span></a>
       </div>
     </div>
     <div class="m-cat" data-cat="agenda">
@@ -1749,21 +1871,23 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
         <a href="#cartes-blanches">Cartes blanches <span class="fonction-menu">— 18 au 25 décembre 2027</span></a>
       </div>
     </div>
-    <div class="m-cat" data-cat="actus">
+    <div class="m-cat" data-cat="ateliers">
       <div class="m-row">
-        <a class="m-main" href="#actus">Actualités</a>
-        <button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-sub-actus" aria-label="Sous-catégories des Actualités"><span class="m-chevron" aria-hidden="true">+</span></button>
+        <a class="m-main" href="#ateliers">Ateliers</a>
+        <button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-sub-ateliers" aria-label="Sous-catégories des Ateliers"><span class="m-chevron" aria-hidden="true">+</span></button>
       </div>
-      <div class="m-sub" id="m-sub-actus">
-        <a href="#elan-exposition-ateliers">Exposition inaugurale de l'espace Élan <span class="fonction-menu">— 11 février au 20 mars 2027</span></a>
-        <a href="#nuit-academie">La Nuit de l'Académie <span class="fonction-menu">— jeudi 11 mars 2027, de 18 h à 23 h</span></a>
-        <a href="#elan-premiere-fois">La première <span class="fonction-menu">— 1er au 17 avril 2027</span></a>
-        <a href="#ceramique-sculpture-espace-creation">Céramique, Espace création, Sculpture <span class="fonction-menu">— 16 au 18 avril 2027, Centre Culturel d'Aiseau-Presles</span></a>
-        <a href="#elan-pluridisciplinaire-enfant">Exposition Pluridisciplinaire enfant <span class="fonction-menu">— 22 au 29 mai 2027</span></a>
-        <a href="#chatelet-en-couleurs">Châtelet en couleurs <span class="fonction-menu">— samedi 5 juin 2027</span></a>
-        <a href="#elan-dialogue-professeur-eleve">Dialogue <span class="fonction-menu">— 10 au 27 juin 2027</span></a>
-        <a href="#portes-ouvertes">Beaux-Arts Festival / Portes ouvertes <span class="fonction-menu">— 26 et 27 juin 2027</span></a>
-        <a href="#cartes-blanches">Cartes blanches <span class="fonction-menu">— 18 au 25 décembre 2027</span></a>
+      <div class="m-sub" id="m-sub-ateliers">
+        <a href="#bande-dessinee">BD / Illustration</a>
+        <a href="#bijouterie">Bijouterie</a>
+        <a href="#ceramique">Céramique</a>
+        <a href="#design">Design</a>
+        <a href="#dessin">Dessin</a>
+        <a href="#ebenisterie">Ébénisterie</a>
+        <a href="#espace-creation">Espace création</a>
+        <a href="#histoire-art">Histoire de l'art</a>
+        <a href="#peinture">Peinture</a>
+        <a href="#pluridisciplinaire">Pluridisciplinaire enfant</a>
+        <a href="#sculpture">Sculpture</a>
       </div>
     </div>
     <div class="m-cat" data-cat="elan">
@@ -1810,8 +1934,10 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
         <a href="#agenda">Agenda</a>
         <a href="#actus">Actualités</a>
         <a href="#acamus">L'ASBL ACamus</a>
-        <a href="#academie">L'Académie Gustave Camus</a>
+        <a href="#academie-gustave-camus">L'Académie Gustave Camus</a>
         <a href="#equipe">Équipe</a>
+        <a href="#elan">L'Élan</a>
+        <a href="#ateliers">Ateliers</a>
       </div>
     </div>
     <div class="m-cat" data-cat="infos">
@@ -1831,50 +1957,38 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
   </nav>
 </header>
 <main id="top">
-  <div class="hero on" id="hero" data-page="home">
+  <div class="hero on affiche-on" id="hero" data-page="home">
     <div class="slides" aria-hidden="true">
       <img fetchpriority="high" decoding="async" class="on slide-affiche" width="1280" height="1920" src="assets/a095.webp" alt="">
       <img decoding="async" width="868" height="659" data-src="assets/a081.webp" alt="" style="object-position:center 50%">
-      <img decoding="async" width="1050" height="1400" data-src="assets/a136.webp" alt="" style="object-position:center 45%">
+      <img decoding="async" width="1920" height="1510" data-src="assets/a116.webp" alt="" style="object-position:center 45%">
       <img decoding="async" width="710" height="1476" data-src="assets/a103.webp" alt="" style="object-position:center 42%">
       <img decoding="async" width="596" height="1240" data-src="assets/a107.webp" alt="" style="object-position:center 58%">
-      <img decoding="async" width="1920" height="1141" data-src="assets/a174.webp" alt="" style="object-position:center 52%">
-      <img decoding="async" width="1350" height="1800" data-src="assets/a005.webp" alt="" style="object-position:center 42%">
-      <img decoding="async" width="641" height="1087" data-src="assets/a113.webp" alt="" style="object-position:center 30%">
-      <img decoding="async" width="1015" height="1181" data-src="assets/a035.webp" alt="" style="object-position:center 50%">
-      <img decoding="async" width="1920" height="1510" data-src="assets/a116.webp" alt="" style="object-position:center 45%">
       <img decoding="async" class="slide-plein-cadre" width="760" height="506" data-src="assets/a059.webp" alt="" style="object-position:center 25%">
+      <img decoding="async" width="1350" height="1800" data-src="assets/a005.webp" alt="" style="object-position:center 42%">
+      <img decoding="async" width="1015" height="1181" data-src="assets/a035.webp" alt="" style="object-position:center 50%">
+      <img decoding="async" width="1050" height="1400" data-src="assets/a136.webp" alt="" style="object-position:center 45%">
+      <img decoding="async" class="slide-planche" width="471" height="652" data-src="assets/a125.webp" alt="">
+      <img decoding="async" width="1920" height="1141" data-src="assets/a174.webp" alt="" style="object-position:center 52%">
       <img decoding="async" width="1170" height="1792" data-src="assets/a137.webp" alt="" style="object-position:center 38%">
       <img decoding="async" width="1486" height="1530" data-src="assets/a014.webp" alt="" style="object-position:center 40%">
       <img decoding="async" width="1602" height="1175" data-src="assets/a011.webp" alt="" style="object-position:center 45%">
       <img decoding="async" width="895" height="686" data-src="assets/a070.webp" alt="" style="object-position:center 50%">
       <img decoding="async" width="1920" height="1440" data-src="assets/a063.webp" alt="" style="object-position:85% 60%">
     </div>
-    <h1 class="sr-only">Beaux-Arts, depuis 1871 — Académie de dessin et des arts décoratifs « Gustave Camus », Châtelet</h1>
+    <!-- Logo de l’Académie en premier plan sur les photos du
+         diaporama, tel quel en blanc avec ses lignes colorées
+         au survol ; masqué sur la première image, l’affiche
+         (.affiche-on sur .hero, retirée par le script dès la
+         photo suivante). -->
+    <h1 class="hero-logo" aria-label="Beaux-Arts, depuis 1871 — Académie de dessin et des arts décoratifs « Gustave Camus », Châtelet">
+      <span class="embleme-wrap" aria-hidden="true"><img decoding="async" width="798" height="728" class="embleme" src="assets/a120.webp" alt=""><img decoding="async" width="798" height="728" class="embleme-traits" src="assets/a020.webp" alt=""></span>
+      <span class="beaux-arts" aria-hidden="true">Beaux<span class="annee"><span class="annee-1">1</span>871</span>Arts</span>
+      <span class="intitule">A<span class="cap-suite">cadém<span class="logo-i">i</span>e</span> de d<span class="cap-suite">ess<span class="dessin-i">i</span>n</span> e<span class="cap-suite"><span class="logo-t">t</span></span> des a<span class="cap-suite">r<span class="logo-t">t</span>s</span> d<span class="cap-suite">écorat<span class="logo-i">i</span>fs</span><span class="nom">«&nbsp;G<span class="cap-suite">us<span class="logo-t">t</span>ave</span> Camus&nbsp;»</span></span>
+      <span class="ville"><span>C<span class="cap-suite">hâtelet</span></span></span>
+    </h1>
     <div class="hero-dots" id="heroDots" role="group" aria-label="Choisir la photo d'accueil"></div>
   </div>
-  <section id="academie" data-page="academie">
-    <div class="academie-grid">
-      <div class="academie-texte reveal">
-        <h2><span>L’Académie</span><span>Gustave Camus</span></h2>
-        <p class="academie-sous-titre">Plus de 150 ans d’enseignement artistique à Châtelet</p>
-        <p class="academie-paragraphe">L’histoire de l’enseignement du dessin à Châtelet remonte à 1871, année de création de l’École de dessin au sein de l’École industrielle et commerciale, fondée en 1870 à l’initiative de la Ville de Châtelet. Initialement lié aux métiers de l’industrie et de l’artisanat, l’enseignement du dessin s’inscrit dans une époque où la maîtrise du geste, le sens de l’observation et l’acquisition des savoir-faire occupent une place essentielle dans la formation des nouvelles générations. Au fil des décennies, l’enseignement artistique évolue, s’enrichit de nouvelles disciplines et s’ouvre progressivement aux multiples formes de la création artistique. L’Académie porte aujourd’hui le nom de Gustave Camus (1914-1984), peintre belge né à Châtelet, figure importante de la peinture belge du XXᵉ siècle et ancien directeur de l’Académie royale des Beaux-Arts de Mons.</p>
-      </div>
-      <div class="academie-visuel reveal">
-        <figure><div class="ph"><img decoding="async" width="760" height="506" src="assets/a117.webp" alt="Le bâtiment de l’Académie à Châtelet, vu de l’angle de la rue, avec sa façade arrondie en briques" loading="lazy"></div></figure>
-      </div>
-    </div>
-    <a class="prochain-evenement reveal" href="#agenda" aria-label="Prochain événement : Exposition inaugurale de l'espace Élan, du 11 février au 20 mars 2027 à L'Élan, vernissage le jeudi 11 février à 18 h — voir l'agenda">
-      <div>
-        <span class="etiquette">Prochain événement</span>
-        <h3>Exposition inaugurale de l'espace Élan</h3>
-      </div>
-      <span class="date-bloc">
-        <span class="date-chiffres">11.02–20.03.2027</span>
-        <span class="date-lettres">Du jeudi 11 février au samedi 20 mars — vernissage le 11 à 18 h, L'Élan</span>
-      </span>
-    </a>
-  </section>
   <section id="ppae" data-page="ppae academie">
     <div class="ppae-head reveal">
       <p class="ppae-kicker">Académie de dessin et des arts décoratifs « Gustave Camus »</p>
@@ -2117,6 +2231,25 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
       </span>
     </a>
   </div>
+  <section id="ateliers" data-page="ateliers academie">
+    <div class="sec-head reveal"><div class="txt"><h2>Ateliers</h2>
+      <p>Enseignement secondaire artistique à horaire réduit, pour enfants, adolescents et adultes.</p></div>
+      <a class="sec-arrow" href="#infos" aria-label="Vers les inscriptions"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
+    <div class="ateliers-xavier" id="ateliersXavier">
+      <nav class="ateliers-noms" id="atelierGrid" aria-label="Les ateliers"></nav>
+      <a class="ateliers-bloc-image" id="atelierBlocImage" href="#bande-dessinee">
+        <span class="ateliers-image">
+          <img id="atelierImgA" alt="">
+          <img id="atelierImgB" alt="">
+        </span>
+        <span class="ateliers-legende">
+          <span class="ateliers-legende-nom" id="atelierLegendeNom"></span>
+          <span class="ateliers-legende-desc" id="atelierLegendeDesc"></span>
+          <span class="fleche-crayon" aria-hidden="true"></span>
+        </span>
+      </a>
+    </div>
+  </section>
   <section id="actus" data-page="actus academie">
     <div class="sec-head reveal"><div class="txt"><h2>Actualités</h2></div><a class="sec-arrow" href="#agenda" aria-label="Vers l'agenda 2027"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
     <p class="actus-intro reveal">Toutes les expositions prévues et les rendez-vous de l'Académie, dans l'ordre de l'année.</p>
@@ -2204,7 +2337,7 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
       </a>
     </div>
   </section>
-  <section id="acamus" data-page="acamus academie">
+  <section id="acamus" data-page="acamus">
     <div class="sec-head reveal"><div class="txt"><h2 class="acamus-titre"><span class="acamus-asbl"><span class="init">L</span>'<span class="init">A</span>SBL</span> <span class="acamus-grand"><span class="init">A</span>C</span><span class="acamus-petit">amus</span></h2>
       <p>L'Académie de dessin et des arts décoratifs « Gustave Camus » vous présente son ASBL : « ACamus ».</p></div>
       <a class="sec-arrow" href="#agenda" aria-label="Vers l'agenda 2027"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
@@ -2245,8 +2378,8 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
     <p class="acamus-signature reveal">À votre écoute et en comptant sur vous,<br><strong>Les membres effectifs d'ACamus</strong></p>
   </section>
   <section id="elan" data-page="elan">
-    <div class="sec-head reveal"><div class="txt"><span class="elan-logo"><img decoding="async" width="1482" height="571" class="elan-fleche" src="assets/a119.webp" alt="" aria-hidden="true"><h2>L'Élan</h2></span>
-      <p>L'espace d'exposition de l'Académie — élèves et artistes.</p></div>
+    <div class="sec-head reveal"><div class="txt"><h2>Espace L'Élan</h2>
+      <p>L'espace d'exposition de l'Académie.</p></div>
       <a class="sec-arrow" href="#agenda" aria-label="Vers l'agenda 2027"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
   </section>
   <section id="elan-exposition-ateliers" data-page="elan-exposition-ateliers elan">
@@ -2363,25 +2496,6 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
     </div>
     <div class="elan-exposer reveal"><h3>Exposer à L'Élan</h3>
       <p>Élève de l'Académie, artiste, vous souhaitez exposer à L'Élan ? Écrivez à <a href="mailto:acamus.beauxarts@gmail.com">acamus.beauxarts@gmail.com</a>, ou adressez-vous directement au <a href="#infos">secrétariat</a> de l'Académie, allée de la Sambre 15 à Châtelet.</p></div>
-  </section>
-  <section id="ateliers" data-page="ateliers">
-    <div class="sec-head reveal"><div class="txt"><h2>Ateliers</h2>
-      <p>Enseignement secondaire artistique à horaire réduit, pour enfants, adolescents et adultes.</p></div>
-      <a class="sec-arrow" href="#infos" aria-label="Vers les inscriptions"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
-    <div class="ateliers-xavier" id="ateliersXavier">
-      <nav class="ateliers-noms" id="atelierGrid" aria-label="Les ateliers"></nav>
-      <a class="ateliers-bloc-image" id="atelierBlocImage" href="#bande-dessinee">
-        <span class="ateliers-image">
-          <img id="atelierImgA" alt="">
-          <img id="atelierImgB" alt="">
-        </span>
-        <span class="ateliers-legende">
-          <span class="ateliers-legende-nom" id="atelierLegendeNom"></span>
-          <span class="ateliers-legende-desc" id="atelierLegendeDesc"></span>
-          <span class="fleche-crayon" aria-hidden="true"></span>
-        </span>
-      </a>
-    </div>
   </section>
   <section id="bande-dessinee" data-page="bande-dessinee">
     <div class="sec-head reveal"><div class="txt"><h2>BD / Illustration</h2>
@@ -2889,7 +3003,7 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
       <figure class="reveal"><button type="button" data-lb="13" aria-label="Agrandir : forme suspendue d&#x27;où pendent de longs fils noirs"><img decoding="async" width="710" height="1476" data-src="assets/a065.webp" alt="Forme suspendue d&#x27;où pendent de longs fils noirs"><noscript><img src="assets/a065.webp" alt="Forme suspendue d&#x27;où pendent de longs fils noirs" width="710" height="1476" loading="lazy"></noscript></button><figcaption><span>Travail d'élève</span></figcaption></figure>
     </div>
   </section>
-  <section id="equipe" data-page="equipe">
+  <section id="equipe" data-page="equipe academie">
     <div class="sec-head reveal"><div class="txt"><h2>L'équipe</h2></div>
       <a class="sec-arrow" href="#infos" aria-label="Vers les inscriptions"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
     <div class="equipe-xavier" id="equipeXavier">
@@ -2913,7 +3027,7 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
           <li class="personne" id="equipe-van-lesberghe" data-ateliers="#ebenisterie" data-img="assets/a174.webp" data-alt="Forme ovale en bois du diaporama d'accueil, atelier Ébénisterie"><h4><a class="personne-nom" href="#ebenisterie" aria-label="Timothée Van Lesberghe — atelier Ébénisterie"><span class="init">V</span>an Lesberghe <span class="prenom"><span class="init">T</span>imothée</span></a></h4><span class="role"><a href="#ebenisterie" aria-label="Atelier Ébénisterie">ÉBÉNISTERIE</a></span></li>
         </ol>
       </div>
-      <a class="equipe-bloc-image" id="equipeBlocImage" href="#academie" aria-label="L'Académie, allée de la Sambre à Châtelet">
+      <a class="equipe-bloc-image" id="equipeBlocImage" href="#academie-gustave-camus" aria-label="L'Académie, allée de la Sambre à Châtelet">
         <span class="equipe-image">
           <img id="equipeImgA" class="on" src="assets/a059.webp" alt="Le bâtiment de l'Académie, allée de la Sambre à Châtelet">
           <img id="equipeImgB" alt="">
@@ -2921,7 +3035,29 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
       </a>
     </div>
   </section>
-  <section id="infos" data-page="infos">
+  <section id="academie" data-page="academie">
+    <div class="academie-grid">
+      <div class="academie-texte reveal">
+        <h2><span>L’Académie</span><span>Gustave Camus</span></h2>
+        <p class="academie-sous-titre">Plus de 150 ans d’enseignement artistique à Châtelet</p>
+        <p class="academie-paragraphe">L’histoire de l’enseignement du dessin à Châtelet remonte à 1871, année de création de l’École de dessin au sein de l’École industrielle et commerciale, fondée en 1870 à l’initiative de la Ville de Châtelet. Initialement lié aux métiers de l’industrie et de l’artisanat, l’enseignement du dessin s’inscrit dans une époque où la maîtrise du geste, le sens de l’observation et l’acquisition des savoir-faire occupent une place essentielle dans la formation des nouvelles générations. Au fil des décennies, l’enseignement artistique évolue, s’enrichit de nouvelles disciplines et s’ouvre progressivement aux multiples formes de la création artistique. L’Académie porte aujourd’hui le nom de Gustave Camus (1914-1984), peintre belge né à Châtelet, figure importante de la peinture belge du XXᵉ siècle et ancien directeur de l’Académie royale des Beaux-Arts de Mons.</p>
+      </div>
+      <div class="academie-visuel reveal">
+        <figure><div class="ph"><img decoding="async" width="760" height="506" src="assets/a117.webp" alt="Le bâtiment de l’Académie à Châtelet, vu de l’angle de la rue, avec sa façade arrondie en briques" loading="lazy"></div></figure>
+      </div>
+    </div>
+    <a class="prochain-evenement reveal" href="#agenda" aria-label="Prochain événement : Exposition inaugurale de l'espace Élan, du 11 février au 20 mars 2027 à L'Élan, vernissage le jeudi 11 février à 18 h — voir l'agenda">
+      <div>
+        <span class="etiquette">Prochain événement</span>
+        <h3>Exposition inaugurale de l'espace Élan</h3>
+      </div>
+      <span class="date-bloc">
+        <span class="date-chiffres">11.02–20.03.2027</span>
+        <span class="date-lettres">Du jeudi 11 février au samedi 20 mars — vernissage le 11 à 18 h, L'Élan</span>
+      </span>
+    </a>
+  </section>
+  <section id="infos" data-page="infos academie">
     <div class="horaires reveal">
       <h2>Horaires du secrétariat</h2>
       <dl>
@@ -2931,7 +3067,7 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
         <div><dt>Vendredi</dt><dd>9h–14h</dd></div>
         <div><dt>Samedi</dt><dd>9h–13h30</dd></div>
       </dl>
-      <p class="horaires-coord"><a href="tel:+32471634673"><strong>+32 471 63 46 73</strong></a><br><a href="tel:+3271395392"><strong>+32 71 39 53 92</strong></a><br><a href="mailto:beauxarts.chatelet@gmail.com"><strong>beauxarts.chatelet@gmail.com</strong></a></p>
+      <p class="horaires-coord"><a href="tel:+32471634673"><strong>+32 471 63 46 73</strong></a><br><a href="tel:+3271395392"><strong>+32 71 39 53 92</strong></a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Acad%C3%A9mie%20de%20dessin%20et%20des%20arts%20d%C3%A9coratifs%20Gustave%20Camus%2C%20All%C3%A9e%20de%20la%20Sambre%2015%2C%206200%20Ch%C3%A2telet%2C%20Belgique" target="_blank" rel="noopener" aria-label="Allée de la Sambre 15, 6200 Châtelet — voir sur Google Maps (nouvel onglet)"><strong>Allée de la Sambre 15, 6200 Châtelet</strong></a><br><a href="mailto:beauxarts.chatelet@gmail.com"><strong>beauxarts.chatelet@gmail.com</strong></a></p>
     </div>
     <div class="inscriptions reveal">
       <h3>Inscriptions 2027</h3>
@@ -2941,12 +3077,8 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
       </div>
     </div>
     <div class="infos-grid">
-      <div class="info reveal"><h3>Où nous trouver</h3><p class="big-line">Allée de la Sambre 15<br>6200 Châtelet</p>
-        <p>À 200 mètres de la gare de Châtelet, près du centre-ville. Parking gratuit. Bâtiment accessible aux personnes à mobilité réduite, avec rampe d’accès et ascenseur.</p></div>
-      <div class="info reveal"><h3>Pour qui</h3><p class="big-line">Dès 6 ans,<br>sans limite d'âge</p>
-        <p>Enseignement secondaire artistique à horaire réduit, pour des élèves aux parcours et aux niveaux très variés : occupation créative, réorientation ou préparation aux études artistiques supérieures.</p></div>
-      <div class="info reveal"><h3>Bon à savoir</h3><p class="big-line">De 6 à 17 ans :<br>matériel gratuit</p>
-        <p>Selon le bulletin communal, la Ville de Châtelet offre la gratuité du matériel aux enfants de 6 à 17 ans. Veuillez contacter le <a href="#infos">secrétariat</a> pour plus d'informations.</p></div>
+      <div class="info reveal"><p class="big-line">Allée de la Sambre 15<br>6200 Châtelet</p>
+        <p>À 200 mètres de la gare, parking gratuit. Bâtiment accessible aux personnes à mobilité réduite.</p></div>
     </div>
   </section>
 </main>
@@ -2960,7 +3092,7 @@ figcaption :is(b,strong,a,span),.ateliers-legende :is(b,strong,a,span){font-styl
         <span class="ville" aria-hidden="true"><span>Châtelet</span></span>
       </div>
     </div>
-    <div class="col" aria-label="Contact"><a href="#infos">Secrétariat</a><p><a href="tel:+32471634673">+32 471 63 46 73</a><br><a href="tel:+3271395392">+32 71 39 53 92</a><br><a class="foot-email" href="mailto:beauxarts.chatelet@gmail.com">beauxarts.chatelet@gmail.com</a><br><a class="foot-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=Acad%C3%A9mie%20de%20dessin%20et%20des%20arts%20d%C3%A9coratifs%20Gustave%20Camus%2C%20All%C3%A9e%20de%20la%20Sambre%2015%2C%206200%20Ch%C3%A2telet%2C%20Belgique" target="_blank" rel="noopener" aria-label="Allée de la Sambre 15, 6200 Châtelet — voir sur Google Maps (nouvel onglet)">Allée de la Sambre 15</a></p></div>
+    <div class="col" aria-label="Contact"><a href="#infos">Secrétariat</a><p><a href="tel:+32471634673">+32 471 63 46 73</a><br><a href="tel:+3271395392">+32 71 39 53 92</a><br><a class="foot-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=Acad%C3%A9mie%20de%20dessin%20et%20des%20arts%20d%C3%A9coratifs%20Gustave%20Camus%2C%20All%C3%A9e%20de%20la%20Sambre%2015%2C%206200%20Ch%C3%A2telet%2C%20Belgique" target="_blank" rel="noopener" aria-label="Allée de la Sambre 15, 6200 Châtelet — voir sur Google Maps (nouvel onglet)">Allée de la Sambre 15</a><br><a class="foot-email" href="mailto:beauxarts.chatelet@gmail.com">beauxarts.chatelet@gmail.com</a></p></div>
     <div class="col">
       <nav aria-label="Découvrir">
         <a href="#ppae">Projet pédagogique</a>
@@ -3370,7 +3502,7 @@ var equipeAccueil=null;
       alt:"Le bâtiment de l'Académie, allée de la Sambre à Châtelet"}];
     personnes.forEach(function(p){p.classList.remove('actif');});
     section.style.removeProperty('--actif');
-    bloc.href='#academie';
+    bloc.href='#academie-gustave-camus';
     bloc.setAttribute('aria-label',
       "L'Académie, allée de la Sambre à Châtelet");
     arreter();
@@ -3498,12 +3630,15 @@ document.addEventListener('keydown',function(e){
 /* --- pages : l'accueil enchaîne l'ouverture plein écran, la section
    d'invitation (exposition, ateliers, infos pratiques) puis l'Agenda
    (la même section que la page Agenda, d'où data-page="home agenda"),
-   puis le pied de page. La catégorie L'Académie enchaîne
-   l'Académie Gustave Camus, le projet pédagogique, l'Agenda, les
-   Actualités puis l'ASBL ACamus (d'où le « academie » ajouté à leur data-page, et leur
-   ordre dans le document) ; chaque autre catégorie s'ouvre seule
-   depuis le menu, via son ancre --- */
-var PAGE_OF={top:'home',hero:'home',actus:'actus',academie:'academie',
+   puis le pied de page. La catégorie L'Académie enchaîne, dans
+   cet ordre (demande de Vilson, 1er janvier 2027) : le projet
+   pédagogique, l'Agenda, les Ateliers, les Actualités, l'Équipe,
+   L'Académie Gustave Camus puis les Inscriptions (d'où le
+   « academie » ajouté à leur data-page, et leur ordre dans le
+   document). L'ASBL ACamus et L'Élan gardent leur page à eux.
+   Chaque article s'ouvre aussi seul depuis le menu, via son
+   ancre --- */
+var PAGE_OF={top:'home',hero:'home',actus:'actus',academie:'academie','academie-gustave-camus':'academie',
   ateliers:'ateliers','bande-dessinee':'bande-dessinee',bijouterie:'bijouterie',ceramique:'ceramique',design:'design',dessin:'dessin',ebenisterie:'ebenisterie','espace-creation':'espace-creation','histoire-art':'histoire-art',peinture:'peinture',pluridisciplinaire:'pluridisciplinaire',sculpture:'sculpture',agenda:'agenda',equipe:'equipe',
   ppae:'ppae',infos:'infos',acamus:'acamus',elan:'elan','nuit-academie':'nuit-academie','chatelet-en-couleurs':'chatelet-en-couleurs','ceramique-sculpture-espace-creation':'ceramique-sculpture-espace-creation','portes-ouvertes':'portes-ouvertes','les-jurys':'les-jurys','cartes-blanches':'cartes-blanches','elan-artistes':'elan','elan-exposition-ateliers':'elan-exposition-ateliers','elan-premiere-fois':'elan-premiere-fois','elan-dialogue-professeur-eleve':'elan-dialogue-professeur-eleve','elan-programmation':'elan','elan-pluridisciplinaire-enfant':'elan-pluridisciplinaire-enfant'};
 var MENU_OF={actus:'actus',academie:'academie',ateliers:'ateliers',peinture:'ateliers',agenda:'agenda',
@@ -3533,7 +3668,7 @@ var retourPage=null;
 var retourViaBack=false;
 var RETOUR_LABELS={top:"Retour à l'accueil",hero:"Retour à l'accueil",
   actus:"Retour aux Actualités",agenda:"Retour à l'Agenda",
-  academie:"Retour à L'Académie",ppae:"Retour au projet pédagogique",
+  academie:"Retour à L'Académie",'academie-gustave-camus':"Retour à L'Académie Gustave Camus",ppae:"Retour au projet pédagogique",
   acamus:"Retour à l'ASBL ACamus",elan:"Retour à L'Élan",
   'elan-programmation':"Retour à L'Élan",'elan-artistes':"Retour à L'Élan",
   ateliers:"Retour aux Ateliers",equipe:"Retour à l'Équipe",
@@ -3679,12 +3814,17 @@ function route(restoreY,viaAgenda,retour,viaBack){
   if(id==='equipe'&&equipeAccueil)equipeAccueil();
   /* ancre d'une personne de l'équipe (depuis le menu) : on aligne
      le haut de la liste des noms sous l'en-tête, pour voir à la
-     fois la personne en couleur à gauche et son image à droite ;
-     restauration après rechargement ou retour arrière : on revient
+     fois la personne en couleur à gauche et son image à droite.
+     « L'Académie Gustave Camus » des sous-catégories mène de même
+     à son article, en 6e place dans l'enfilade de la page
+     L'Académie, plutôt qu'en haut de la page (où le menu principal
+     « L'Académie », lui, arrive toujours).
+     Restauration après rechargement ou retour arrière : on revient
      à la position gardée ; sinon haut de la page */
   var inner=(id.indexOf('equipe-')===0)
     ?document.getElementById('equipeXavier')
-    :((id==='elan-artistes'||id==='elan-programmation')?document.getElementById(id):null);
+    :(id==='academie-gustave-camus'?document.getElementById('academie')
+    :((id==='elan-artistes'||id==='elan-programmation')?document.getElementById(id):null));
   if(typeof restoreY==='number'&&restoreY>0){
     userMoved=false;
     window.scrollTo({top:restoreY,behavior:'instant'});
@@ -3775,9 +3915,11 @@ document.addEventListener('click',function(e){
 /* diaporama d’ouverture : photos de l’Académie, une photo
    toutes les ~5 secondes, avec l’affiche de L’Élan inaugural
    en première position, montrée entière et zoomée lentement
-   comme les photos, sans logo par-dessus. Seules la
-   photo affichée, la précédente et la suivante sont chargées : les
-   plein écran d'un coup pesaient trop lourd en mémoire sur mobile. */
+   comme les photos. Le logo de l’Académie s’affiche en
+   premier plan sur les photos, mais pas sur l’affiche.
+   Seules la photo affichée, la précédente et la suivante sont
+   chargées : les plein écran d'un coup pesaient trop lourd en
+   mémoire sur mobile. */
 (function(){
   var hero=document.getElementById('hero');
   var slides=document.querySelectorAll('#hero .slides img');
@@ -3803,7 +3945,7 @@ document.addEventListener('click',function(e){
     d.setAttribute('aria-label',slide.classList.contains('slide-affiche')
       ?'Affiche de L’Élan inaugural, exposition du 11 février au 20 mars 2027'
       :'Photo '+(i+1)+' sur '+slides.length);
-    if(i===0)d.className='on';
+    if(i===0){d.className='on';d.setAttribute('aria-current','true');}
     d.addEventListener('click',function(){show(i);restart();});
     dotsBox.appendChild(d);
   });
@@ -3811,8 +3953,13 @@ document.addEventListener('click',function(e){
   function show(i){
     ensure(i);ensure(i+1);
     slides[idx].classList.remove('on'); dots[idx].classList.remove('on');
+    dots[idx].removeAttribute('aria-current');
     idx=i;
     slides[idx].classList.add('on'); dots[idx].classList.add('on');
+    dots[idx].setAttribute('aria-current','true');
+    /* logo en premier plan sur les photos, jamais sur l’affiche */
+    hero.classList.toggle('affiche-on',
+      slides[idx].classList.contains('slide-affiche'));
     /* on libère les photos éloignées, relues depuis le cache au retour */
     slides.forEach(function(_,j){
       var d=Math.min(Math.abs(j-idx),slides.length-Math.abs(j-idx));
