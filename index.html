@@ -331,11 +331,11 @@ header a[href="#sculpture"]{--lien:#be1e2d}
 .mobile-menu a:focus-visible,.mobile-menu .m-toggle:focus-visible{outline:2px solid var(--lien,#141412);outline-offset:-2px}
 /* Diaporama d’accueil légèrement en retrait : un petit espace
    de chaque côté laisse voir le fond clair de la page, au lieu
-   d’une image bord à bord. Un filtre léger, comme avant,
-   assombrit à peine les photos pour que le logo blanc de
-   l’Académie, en premier plan, reste bien visible même sur
-   les images claires — sauf sur la première image, l’affiche,
-   qui reste seule, sans logo ni filtre. */
+   d’une image bord à bord. Aucun filtre sombre sur les photos
+   (retiré le 2 janvier 2027 à la demande de Vilson) : elles
+   s’affichent telles quelles, avec le logo blanc de
+   l’Académie en premier plan — sauf sur la première image,
+   l’affiche, qui reste seule, sans logo. */
 /* Bords du diaporama alignés droit sur le texte en dessous :
    même marge latérale (--pad) que les sections, donc ses côtés
    tombent exactement sur le début et la fin des lignes de
@@ -346,17 +346,13 @@ header a[href="#sculpture"]{--lien:#be1e2d}
    seul l'indicateur de défilement, en bas (voir .hero-dots),
    montre quelle image est affichée. */
 .hero{position:relative;width:calc(100% - var(--pad)*2);min-height:min(87.4svh,855px);display:grid;place-items:center;color:#fff;text-align:center;isolation:isolate;margin:0 auto;padding:56px var(--pad) 76px;overflow:hidden;background:var(--charbon);cursor:default;-webkit-user-select:none;user-select:none}
-/* Empilement en z-index positifs (photos 0, voile 1, logo et
+/* Empilement en z-index positifs (photos 0, logo et
    indicateur 2) : en z-index négatif, le calque des photos,
    chargées après coup par le script, restait noir sur mobile
-   alors que l'affiche, présente dès le HTML, s'affichait. */
+   alors que l'affiche, présente dès le HTML, s'affichait.
+   Pas de voile entre les photos et le logo : le filtre sombre
+   a été retiré, les photos restent nettes et claires. */
 .hero .slides{position:absolute;inset:0;z-index:0;overflow:hidden}
-/* Filtre léger sur les photos, entre elles et le logo : un
-   voile sombre à peine marqué, un peu plus présent au centre
-   là où se tient le logo, qui s’efface en fondu sur la
-   première image, l’affiche, en même temps que le logo. */
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 95% 85% at center,rgba(10,10,12,.34),rgba(10,10,12,.20) 72%,rgba(10,10,12,.16));transition:opacity .7s ease}
-.hero.affiche-on::before{opacity:0}
 .hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04);-webkit-user-drag:none}
 .hero .slides img.on{opacity:1;animation:kenburns 7s ease both}
 @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.09)}}
@@ -379,7 +375,7 @@ header a[href="#sculpture"]{--lien:#be1e2d}
    montrée entière sur son fond blanc comme l’affiche, pour
    que les neuf cases restent visibles — en plein cadre, le
    recadrage n’en garderait que la rangée du milieu. Le logo
-   et le filtre léger restent, comme sur les photos. */
+   reste par-dessus, comme sur les photos, sans filtre. */
 .hero .slides img.slide-planche{object-fit:contain;object-position:center;background:#fff}
 /* Logo composé, comme une signature d’académie : le bâtiment
    du logo d’origine en haut, BEAUX-ARTS en grandes capitales
@@ -496,7 +492,7 @@ header a[href="#sculpture"]{--lien:#be1e2d}
 .hero .hero-logo .logo-t::after{content:"t" / "";position:absolute;left:0;top:0;color:#20e0c0;text-shadow:none;opacity:0;transition:opacity .35s ease;clip-path:inset(.135em .27em 0 .271em);pointer-events:none}
 .hero .hero-logo:hover .logo-t::before,.hero .hero-logo:active .logo-t::before,.hero .hero-logo:hover .logo-t::after,.hero .hero-logo:active .logo-t::after{opacity:1}
 /* Mouvement réduit : les traits colorés restent, sans fondu. */
-@media(prefers-reduced-motion:reduce){.hero::before,.hero .hero-logo,.hero .hero-logo .embleme-traits,.hero .hero-logo .annee-1,.hero .hero-logo .dessin-i,.hero .hero-logo .logo-i,.hero .hero-logo .logo-t::before,.hero .hero-logo .logo-t::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero .hero-logo,.hero .hero-logo .embleme-traits,.hero .hero-logo .annee-1,.hero .hero-logo .dessin-i,.hero .hero-logo .logo-i,.hero .hero-logo .logo-t::before,.hero .hero-logo .logo-t::after{transition:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Indicateur de défilement en bas du diaporama, réaffiché
    le 1er janvier 2027 à la demande de Vilson : un trait par
@@ -1713,6 +1709,31 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
    couleur de son événement (--evt, posée sur chaque .actu),
    en permanence et plus seulement au survol. */
 .actu h3{color:var(--evt)}
+/* Atelier Peinture, 2 janvier 2027 : les noms des professeurs
+   sur une ligne horizontale (ils étaient empilés en lignes
+   verticales sous le titre), comme la ligne « Professeur »
+   des autres ateliers, et les notions abordées en un seul
+   bloc, un paragraphe qui se suit, le titre de chaque notion
+   en gras dans le texte pour le repérer au fil de la lecture.
+   Même mesure de texte (46em) et même écriture que le reste
+   de la page ; aucun encadré. */
+#peinture .sec-head{margin-bottom:20px}
+#peinture .prof-row-peinture{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:36px}
+#peinture .prof-row-peinture .nom{font-weight:600;color:var(--ink);white-space:nowrap}
+#peinture .prof-row-peinture .nom small{font-size:.86em;font-weight:400;color:var(--texte)}
+#peinture .prof-row-peinture .sep{color:var(--atelier-couleur)}
+#peinture .notions-bloc{max-width:46em}
+#peinture .notions-bloc p{font-family:var(--serif);font-size:17.5px;font-weight:400;line-height:1.8;color:var(--texte);text-wrap:pretty}
+#peinture .notions-bloc strong{font-weight:700;color:var(--ink);transition:color .22s ease}
+#peinture .notions-bloc strong:hover{color:var(--atelier-couleur)}
+/* Sur téléphone, les noms coulent comme une phrase qui se
+   suit et passe à la ligne au fil des mots, au lieu d’un nom
+   par ligne. */
+@media(max-width:640px){
+  #peinture .prof-row-peinture{display:block;line-height:1.7}
+  #peinture .prof-row-peinture :is(.etiquette,.nom,.sep){margin-right:.45em}
+  #peinture .prof-row-peinture .nom{white-space:normal}
+}
 @media print{
   header{position:static;background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
   header::before,header::after{display:none}
@@ -1966,12 +1987,12 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
   <div class="hero on affiche-on" id="hero" data-page="home">
     <div class="slides" aria-hidden="true">
       <img fetchpriority="high" decoding="async" class="on slide-affiche" width="1280" height="1920" src="assets/a095.webp" alt="">
+      <img decoding="async" width="1146" height="1287" data-src="assets/a176.webp" alt="" style="object-position:center 45%">
       <img decoding="async" width="868" height="659" data-src="assets/a081.webp" alt="" style="object-position:center 50%">
       <img decoding="async" width="1170" height="1145" data-src="assets/a175.webp" alt="" style="object-position:48% 42%">
-      <img decoding="async" width="1920" height="1510" data-src="assets/a116.webp" alt="" style="object-position:center 45%">
       <img decoding="async" width="710" height="1476" data-src="assets/a103.webp" alt="" style="object-position:center 42%">
+      <img decoding="async" width="1920" height="1510" data-src="assets/a116.webp" alt="" style="object-position:center 45%">
       <img decoding="async" width="596" height="1240" data-src="assets/a107.webp" alt="" style="object-position:center 58%">
-      <img decoding="async" width="1146" height="1287" data-src="assets/a176.webp" alt="" style="object-position:center 45%">
       <img decoding="async" width="1011" height="1470" data-src="assets/a177.webp" alt="" style="object-position:center 38%">
       <img decoding="async" class="slide-plein-cadre" width="760" height="506" data-src="assets/a059.webp" alt="" style="object-position:center 25%">
       <img decoding="async" width="1350" height="1800" data-src="assets/a005.webp" alt="" style="object-position:center 42%">
@@ -2840,9 +2861,9 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
     </div>
   </section>
   <section id="peinture" data-page="peinture">
-    <div class="sec-head reveal"><div class="txt"><h2>Peinture</h2>
-      <p>Vilson Biçaku — depuis 2012<br>Yorick Efira — depuis 2026<br>Rémy Ficheroulle — depuis 2026</p></div>
+    <div class="sec-head reveal"><div class="txt"><h2>Peinture</h2></div>
       <a class="sec-arrow" href="#ateliers" aria-label="Retour aux ateliers"><span class="fleche-crayon" aria-hidden="true"></span></a></div>
+    <div class="prof-row prof-row-peinture reveal"><span class="etiquette">Professeurs</span><span class="nom">Vilson Biçaku <small>depuis 2012</small></span><span class="sep" aria-hidden="true">·</span><span class="nom">Yorick Efira <small>depuis 2026</small></span><span class="sep" aria-hidden="true">·</span><span class="nom">Rémy Ficheroulle <small>depuis 2026</small></span></div>
     <div class="peinture-intro reveal">
       <p><strong>LA PEINTURE</strong>, l’un des moyens d’expression les plus anciens, est aujourd’hui un art aux multiples facettes inépuisables. De ses origines à nos jours, la palette d’expressions n’a cessé de se nuancer et de s’enrichir.</p>
       <p class="oeuvre">L’œuvre est le fruit d’une réflexion continue qui prend forme, évolue et finit par se matérialiser.</p>
@@ -2850,15 +2871,8 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
     </div>
     <div class="peinture-bloc reveal">
       <h3>Notions abordées</h3>
-      <div class="notions">
-        <div class="notion"><h4>Nuances de gris</h4><p>Réalisation d’un sujet basé sur différentes nuances de gris.</p></div>
-        <div class="notion"><h4>Monochrome</h4><p>Se limiter à une couleur + le blanc.</p></div>
-        <div class="notion"><h4>Camaïeu</h4><p>Travailler avec des couleurs issues de la même famille.</p></div>
-        <div class="notion"><h4>Couleurs complémentaires</h4><p>Rouge/vert, bleu/orange, jaune/violet.</p></div>
-        <div class="notion"><h4>Couleurs subjectives</h4><p>La couleur utilisée comme valeur.</p></div>
-        <div class="notion"><h4>Abstraction / Non-figuration</h4><p>Recherche plastique : couleur, contraste, composition, support, matériaux, écriture, etc.</p></div>
-        <div class="notion"><h4>Supports</h4><p>Exploration de supports atypiques autres que toile, papier ou bois.</p></div>
-        <div class="notion"><h4>Matériaux</h4><p>Expérimentations avec des médiums et matériaux non traditionnels, au-delà de l’huile et de l’acrylique.</p></div>
+      <div class="notions-bloc">
+        <p><strong>Nuances de gris</strong> — Réalisation d’un sujet basé sur différentes nuances de gris. <strong>Monochrome</strong> — Se limiter à une couleur + le blanc. <strong>Camaïeu</strong> — Travailler avec des couleurs issues de la même famille. <strong>Couleurs complémentaires</strong> — Rouge/vert, bleu/orange, jaune/violet. <strong>Couleurs subjectives</strong> — La couleur utilisée comme valeur. <strong>Abstraction / Non-figuration</strong> — Recherche plastique : couleur, contraste, composition, support, matériaux, écriture, etc. <strong>Supports</strong> — Exploration de supports atypiques autres que toile, papier ou bois. <strong>Matériaux</strong> — Expérimentations avec des médiums et matériaux non traditionnels, au-delà de l’huile et de l’acrylique.</p>
       </div>
     </div>
     <div class="peinture-bloc reveal">
