@@ -344,12 +344,16 @@ header a[href="#sculpture"]{--lien:#be1e2d}
    seul l'indicateur de défilement, en bas (voir .hero-dots),
    montre quelle image est affichée. */
 .hero{position:relative;width:calc(100% - var(--pad)*2);min-height:min(87.4svh,855px);display:grid;place-items:center;color:#fff;text-align:center;isolation:isolate;margin:0 auto;padding:56px var(--pad) 76px;overflow:hidden;background:var(--charbon);cursor:default;-webkit-user-select:none;user-select:none}
-.hero .slides{position:absolute;inset:0;z-index:-2;overflow:hidden}
+/* Empilement en z-index positifs (photos 0, voile 1, logo et
+   indicateur 2) : en z-index négatif, le calque des photos,
+   chargées après coup par le script, restait noir sur mobile
+   alors que l'affiche, présente dès le HTML, s'affichait. */
+.hero .slides{position:absolute;inset:0;z-index:0;overflow:hidden}
 /* Filtre léger sur les photos, entre elles et le logo : un
    voile sombre à peine marqué, un peu plus présent au centre
    là où se tient le logo, qui s’efface en fondu sur la
    première image, l’affiche, en même temps que le logo. */
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 95% 85% at center,rgba(10,10,12,.34),rgba(10,10,12,.20) 72%,rgba(10,10,12,.16));transition:opacity .7s ease}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 95% 85% at center,rgba(10,10,12,.34),rgba(10,10,12,.20) 72%,rgba(10,10,12,.16));transition:opacity .7s ease}
 .hero.affiche-on::before{opacity:0}
 .hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04);-webkit-user-drag:none}
 .hero .slides img.on{opacity:1;animation:kenburns 7s ease both}
@@ -415,7 +419,7 @@ header a[href="#sculpture"]{--lien:#be1e2d}
    absent sur la première image, l’affiche : pendant son passage,
    le logo s’efface (.affiche-on, posée par le script) et ne
    réapparaît que sur les photos qui suivent. */
-.hero .hero-logo{transition:opacity .7s ease,visibility .7s}
+.hero .hero-logo{position:relative;z-index:2;transition:opacity .7s ease,visibility .7s}
 .hero.affiche-on .hero-logo{opacity:0;visibility:hidden;pointer-events:none}
 /* Au survol du logo du diaporama (lui seul : ni la barre du
    haut, ni le pied de page), pas de dégradé : quelques lignes
@@ -3923,20 +3927,42 @@ document.addEventListener('click',function(e){
    premier plan sur les photos, mais pas sur l’affiche.
    Seules la photo affichée, la précédente et la suivante sont
    chargées : les plein écran d'un coup pesaient trop lourd en
-   mémoire sur mobile. */
+   mémoire sur mobile. Le fondu vers une photo ne démarre
+   qu'une fois celle-ci chargée et décodée : affichée aussitôt
+   son src posé, elle restait noire sur mobile (fond charbon et
+   logo seuls), le fondu se terminant sur une image pas encore
+   prête ; seule l'affiche, en src dès le HTML, s'affichait. */
 (function(){
   var hero=document.getElementById('hero');
   var slides=document.querySelectorAll('#hero .slides img');
   var dotsBox=document.getElementById('heroDots');
   if(!slides.length||!dotsBox)return;
-  var idx=0,timer=null,heroVisible=true;
+  var idx=0,timer=null,heroVisible=true,pending=0;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ensure(i){
     var img=slides[(i+slides.length)%slides.length];
     if(img.dataset.src){
+      img.fetchPriority='high';
       img.src=img.dataset.src;delete img.dataset.src;
-      if(img.decode)img.decode().catch(function(){});
     }
+    if(img.complete)return Promise.resolve();
+    return new Promise(function(resolve){
+      var done=false;
+      function fin(){if(!done){done=true;resolve();}}
+      function loaded(){
+        /* décodage après chargement seulement (avant, Safari
+           peut rejeter la promesse aussitôt), sans s'y bloquer */
+        if(img.decode){
+          Promise.race([img.decode(),
+            new Promise(function(r){setTimeout(r,800);})]).then(fin,fin);
+        }else fin();
+      }
+      img.addEventListener('load',loaded,{once:true});
+      img.addEventListener('error',fin,{once:true});
+      /* jamais bloqué sur une photo lente : passé ce délai, on
+         affiche quand même, l'image finira de se peindre */
+      setTimeout(fin,4000);
+    });
   }
   function release(i){
     var img=slides[(i+slides.length)%slides.length];
@@ -3955,19 +3981,27 @@ document.addEventListener('click',function(e){
   });
   var dots=dotsBox.querySelectorAll('button');
   function show(i){
-    ensure(i);ensure(i+1);
-    slides[idx].classList.remove('on'); dots[idx].classList.remove('on');
-    dots[idx].removeAttribute('aria-current');
-    idx=i;
-    slides[idx].classList.add('on'); dots[idx].classList.add('on');
-    dots[idx].setAttribute('aria-current','true');
-    /* logo en premier plan sur les photos, jamais sur l’affiche */
-    hero.classList.toggle('affiche-on',
-      slides[idx].classList.contains('slide-affiche'));
-    /* on libère les photos éloignées, relues depuis le cache au retour */
-    slides.forEach(function(_,j){
-      var d=Math.min(Math.abs(j-idx),slides.length-Math.abs(j-idx));
-      if(d>1)release(j);
+    /* l'image actuelle reste affichée jusqu'à ce que la
+       suivante soit prête ; un clic ou un tour de minuteur
+       entre-temps remplace cette demande (jeton pending) */
+    var token=++pending;
+    ensure(i).then(function(){
+      if(token!==pending)return;
+      slides[idx].classList.remove('on'); dots[idx].classList.remove('on');
+      dots[idx].removeAttribute('aria-current');
+      idx=i;
+      slides[idx].classList.add('on'); dots[idx].classList.add('on');
+      dots[idx].setAttribute('aria-current','true');
+      /* logo en premier plan sur les photos, jamais sur l’affiche */
+      hero.classList.toggle('affiche-on',
+        slides[idx].classList.contains('slide-affiche'));
+      /* la suivante se charge pendant l'affichage de celle-ci */
+      ensure(idx+1);
+      /* on libère les photos éloignées, relues depuis le cache au retour */
+      slides.forEach(function(_,j){
+        var d=Math.min(Math.abs(j-idx),slides.length-Math.abs(j-idx));
+        if(d>1)release(j);
+      });
     });
   }
   function restart(){
