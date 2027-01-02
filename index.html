@@ -1718,10 +1718,13 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
    Même mesure de texte (46em) et même écriture que le reste
    de la page ; aucun encadré. */
 #peinture .sec-head{margin-bottom:20px}
-#peinture .prof-row-peinture{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:36px}
-#peinture .prof-row-peinture .nom{font-weight:600;color:var(--ink);white-space:nowrap}
+#peinture .prof-row-peinture{display:block;line-height:1.7;margin-bottom:36px}
+#peinture .prof-row-peinture :is(.etiquette,.nom,.sep){display:inline;margin-right:.45em}
+#peinture .prof-row-peinture .nom{font-weight:600;color:var(--ink);white-space:normal}
 #peinture .prof-row-peinture .nom small{font-size:.86em;font-weight:400;color:var(--texte)}
 #peinture .prof-row-peinture .sep{color:var(--atelier-couleur)}
+#peinture .peinture-signature :is(span,small){display:inline}
+#peinture .peinture-signature span::after{content:", "}
 #peinture .notions-bloc{max-width:46em}
 #peinture .notions-bloc p{font-family:var(--serif);font-size:17.5px;font-weight:400;line-height:1.8;color:var(--texte);text-wrap:pretty}
 #peinture .notions-bloc strong{font-weight:700;color:var(--ink);transition:color .22s ease}
@@ -2872,23 +2875,12 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
     <div class="peinture-bloc reveal">
       <h3>Notions abordées</h3>
       <div class="notions-bloc">
-        <p><strong>Nuances de gris</strong> — Réalisation d’un sujet basé sur différentes nuances de gris. <strong>Monochrome</strong> — Se limiter à une couleur + le blanc. <strong>Camaïeu</strong> — Travailler avec des couleurs issues de la même famille. <strong>Couleurs complémentaires</strong> — Rouge/vert, bleu/orange, jaune/violet. <strong>Couleurs subjectives</strong> — La couleur utilisée comme valeur. <strong>Abstraction / Non-figuration</strong> — Recherche plastique : couleur, contraste, composition, support, matériaux, écriture, etc. <strong>Supports</strong> — Exploration de supports atypiques autres que toile, papier ou bois. <strong>Matériaux</strong> — Expérimentations avec des médiums et matériaux non traditionnels, au-delà de l’huile et de l’acrylique.</p>
+        <p><strong>Nuances de gris :</strong> réalisation d’un sujet basé sur différentes nuances de gris. <strong>Monochrome :</strong> se limiter à une couleur + le blanc. <strong>Camaïeu :</strong> travailler avec des couleurs issues de la même famille. <strong>Couleurs complémentaires :</strong> rouge/vert, bleu/orange, jaune/violet. <strong>Couleurs subjectives :</strong> la couleur utilisée comme valeur. <strong>Abstraction / Non-figuration :</strong> recherche plastique : couleur, contraste, composition, support, matériaux, écriture, etc. <strong>Supports :</strong> exploration de supports atypiques autres que toile, papier ou bois. <strong>Matériaux :</strong> expérimentations avec des médiums et matériaux non traditionnels, au-delà de l’huile et de l’acrylique.</p>
       </div>
     </div>
     <div class="peinture-bloc reveal">
-      <div class="sujets">
-        <div class="sujets-trad">
-          <h4>Sujets traditionnels</h4>
-          <p>Nature morte, portrait, paysage.</p>
-        </div>
-        <div class="sujets-cont">
-          <h4>Sujets contemporains</h4>
-          <ul>
-            <li><strong>Identité</strong>Origine, multiculturalisme, sexualité, migration…</li>
-            <li><strong>Politique</strong>Humain et environnement, inégalités sociales, globalisation, conflits géopolitiques, changement climatique, démocratie et dictature…</li>
-            <li><strong>Condition humaine</strong>Droits de l’homme, maladies, vulnérabilité.</li>
-          </ul>
-        </div>
+      <div class="notions-bloc">
+        <p><strong>Sujets traditionnels :</strong> nature morte, portrait, paysage. <strong>Sujets contemporains :</strong> <strong>Identité :</strong> origine, multiculturalisme, sexualité, migration… <strong>Politique :</strong> humain et environnement, inégalités sociales, globalisation, conflits géopolitiques, changement climatique, démocratie et dictature… <strong>Condition humaine :</strong> droits de l’homme, maladies, vulnérabilité.</p>
       </div>
     </div>
     <div class="peinture-bloc reveal">
@@ -2904,7 +2896,6 @@ body[data-current-page="academie"] #infos :is(.horaires h2,.inscriptions h3){col
         </div>
       </div>
     </div>
-    <p class="peinture-signature reveal"><span>Vilson Biçaku</span><small>Professeur de Peinture, avec Yorick Efira et Rémy Ficheroulle</small></p>
     <h3 class="galerie-titre reveal">Travaux des élèves</h3>
     <p class="galerie-note reveal">Photographiés dans l'atelier et lors des accrochages — touchez une image pour l'agrandir.</p>
     <div class="galerie" id="galeriePeinture" data-lb-title="Peinture">
