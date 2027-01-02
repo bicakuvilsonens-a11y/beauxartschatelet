@@ -34,7 +34,9 @@
   --cond:"Newsreader",Georgia,serif;
   --serif:"Newsreader",Georgia,serif;
 }
-*{box-sizing:border-box;margin:0;border-radius:0!important}
+/* Aucun effet à l'appui, mobile compris : pas de rectangle
+   sombre de surlignage tactile du navigateur, nulle part. */
+*{box-sizing:border-box;margin:0;border-radius:0!important;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
 body{font-family:var(--serif);font-size:18px;color:var(--ink);background:var(--paper);overflow-x:hidden;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{display:block;max-width:100%}
